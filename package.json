@@ -1,0 +1,9 @@
+{
+  "name": "arena-relampago",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arena 3v3 pega-gemas em canvas, com modo de treino headless IA contra IA.",
+  "scripts": {
+    "treino": "node tools/treino.js"
+  }
+}

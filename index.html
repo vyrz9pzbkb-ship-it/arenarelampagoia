@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Arena Relâmpago</title>
+<meta name="description" content="Jogo de arena 3 contra 3 no navegador no modo pega-gemas, com três lutadores originais e bots controlados pelo computador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud" hidden>
+  <button id="quit">Menu</button>
+  <div id="score"><span class="t b" id="sb">0</span><span>💎</span><span class="t r" id="sr">0</span></div>
+  <div id="cd"></div>
+  <div id="me"></div>
+  <div id="hint"></div>
+  <div id="feed"></div>
+</div>
+
+<div id="menu">
+  <h1>Arena Relâmpago</h1>
+  <p>Pega-gemas 3 contra 3. Junte 10 gemas e segure por 15 segundos pra ganhar. Escolha seu lutador:</p>
+  <div id="picks"></div>
+  <button id="watch">Assistir IA contra IA</button>
+  <div id="keys">Computador: WASD anda, mouse mira, clique ataca (segure pra carregar a Bolha), clique direito ou espaço solta o super.<br>Celular: dedo esquerdo anda, dedo direito mira e solta pra atacar, botão amarelo é o super.<br>Números de dano e vida usam os valores de nível 1 publicados pelos sites de estatística, então podem não estar 100% certos.</div>
+</div>
+<div id="end" hidden><div><h2 id="endt"></h2><button id="again">Jogar de novo</button><button id="tomenu">Menu</button></div></div>
+
+<!-- Ordem importa: mapa e lutadores primeiro, depois a lógica, a IA, o desenho e por fim os controles/menu. -->
+<script src="js/map.js"></script>
+<script src="js/brawlers.js"></script>
+<script src="js/game.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/render.js"></script>
+<script src="js/input.js"></script>
+</body>
+</html>

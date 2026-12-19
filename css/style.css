@@ -1,0 +1,39 @@
+:root{color-scheme:light dark;--bg:#1d1433;--ink:#fff;--blue:#2f7bff;--red:#ff4a3d;--gem:#c86bff;--gold:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 "Baloo 2",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+
+/* ---------- JOGO / HUD ---------- */
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+#score{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font-weight:800;font-size:22px;text-shadow:0 2px 0 #0007}
+#score .t{padding:2px 14px;border-radius:12px;min-width:64px;text-align:center}
+#score .b{background:var(--blue)}#score .r{background:var(--red)}
+#cd{position:absolute;top:58px;left:50%;transform:translateX(-50%);font-weight:800;font-size:28px;text-shadow:0 2px 0 #000a}
+#me{position:absolute;left:12px;bottom:12px;background:#0008;border-radius:14px;padding:8px 12px;min-width:200px}
+#me .n{font-weight:800}
+.bar{height:10px;border-radius:5px;background:#fff3;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%}
+#hint{position:absolute;right:12px;bottom:12px;background:#0008;border-radius:14px;padding:8px 12px;font-size:14px;max-width:260px}
+#feed{position:absolute;right:12px;top:12px;font-size:14px;text-align:right;text-shadow:0 1px 0 #000}
+#quit{position:absolute;left:12px;top:12px;pointer-events:auto;background:#0008;color:#fff;border:0;border-radius:10px;padding:4px 12px;min-height:40px}
+
+/* ---------- MENU / FIM ---------- */
+#menu{position:fixed;inset:0;overflow:auto;background:radial-gradient(120% 80% at 50% 0,#4b2a86 0,#1d1433 70%);display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px;gap:18px}
+#menu h1{margin:0;font-size:clamp(36px,7vw,56px);line-height:1.05;color:var(--gold);text-shadow:0 4px 0 #7a3b00,0 8px 18px #0008;text-align:center}
+#menu p{margin:0;max-width:640px;text-align:center;opacity:.9}
+#picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:100%;max-width:1000px}
+.card{background:#2c1f4d;border:3px solid #ffffff22;border-radius:20px;padding:12px 14px 14px;color:#fff;text-align:left;display:flex;flex-direction:column;gap:6px}
+.card:hover,.card:focus-visible{border-color:var(--gold);outline:none;transform:translateY(-2px)}
+.card canvas{width:100%;height:120px;background:#e8c98a;border-radius:12px}
+.card b{font-size:24px;line-height:1}
+.card small{opacity:.85;font-size:14px;line-height:1.35}
+.card .tag{font-size:13px;color:var(--gold);font-weight:800}
+#watch{background:var(--gold);color:#3a1d00;border:0;border-radius:14px;padding:10px 22px;font-weight:800;font-size:18px;min-height:48px;box-shadow:0 4px 0 #a86f00}
+#keys{font-size:14px;opacity:.8;text-align:center;max-width:640px}
+#end{position:fixed;inset:0;display:grid;place-items:center;background:#000a}
+#end div{background:#2c1f4d;border-radius:20px;padding:22px 30px;text-align:center}
+#end h2{margin:0 0 10px;font-size:40px;line-height:1.05}
+#end button{background:var(--gold);color:#3a1d00;border:0;border-radius:12px;padding:8px 20px;font-weight:800;min-height:44px;margin:4px}
