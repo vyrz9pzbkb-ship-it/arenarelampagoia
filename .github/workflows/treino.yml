@@ -1,0 +1,56 @@
+# Treino contínuo da IA por self-play. A cada 6 horas roda tools/selfplay.js,
+# e se algo mudou (novo campeão e/ou linhas novas no log) faz commit na main.
+name: Treino da IA (self-play)
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Minutos de treino"
+        default: "30"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: treino-ia
+  cancel-in-progress: false
+
+jobs:
+  treino:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Self-play
+        run: node tools/selfplay.js --minutos "${{ github.event.inputs.minutos || '30' }}"
+
+      - name: Commit do novo campeão e do log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add best-bot.json js/best-bot.js treino/selfplay-log.jsonl treino/selfplay.svg
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          v=$(node -p "require('./best-bot.json').versao")
+          git commit -m "Treino self-play: campeão v$v"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep $((i * 10))
+          done
+
+      # Commits feitos com o GITHUB_TOKEN nem sempre disparam a publicação do Pages; pede uma nova.
+      - name: Atualizar GitHub Pages
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages não respondeu; o próximo push publica."

@@ -21,24 +21,9 @@
 //   --teste     sementes novas pra medir o melhor de cada geração
 //   --final     sementes novas pra medir o campeão no fim
 //   --max       segundos de jogo antes de a partida contar como empate
-const {Worker,isMainThread,parentPort,workerData}=require('worker_threads');
-const os=require('os'),fs=require('fs'),path=require('path');
-const {loadGame,playMatch,seeded}=require('./sim.js');
-
-if(!isMainThread){
- // ---------- worker: joga as partidas que receber ----------
- const ctx=loadGame(1);
- parentPort.on('message',jobs=>{
-  const out=jobs.map(j=>{
-   const brains=j.side===0?[j.brain,null]:[null,j.brain];
-   const r=playMatch(ctx,brains,j.seed,j.max);
-   const me=j.side,op=1-me;
-   return{id:j.id,score:r.winner===me?1:r.winner===op?0:.5,diff:r.gems[me]-r.gems[op],t:r.t};
-  });
-  parentPort.postMessage(out);
- });
- return;
-}
+const fs=require('fs'),path=require('path');
+const {loadGame,seeded}=require('./sim.js');
+const {makePool}=require('./pool.js');
 
 // ---------- principal ----------
 function args(){
@@ -65,25 +50,13 @@ function mutate(b,sigma,rate){const c={...b};
  return c}
 function cross(a,b){const c={};for(const n of NAMES)c[n]=rand()<.5?a[n]:b[n];return c}
 
-// ---------- pool de workers ----------
-const N=Math.max(1,Math.min(os.cpus().length,8));
-const workers=Array.from({length:N},()=>new Worker(__filename));
-let played=0,fail=null;
-for(const w of workers)w.on('error',e=>{if(fail)fail(e)});
-function runAll(jobs){
- return new Promise((res,rej)=>{fail=rej;
-  const results=[];let next=0,busy=0;const CH=4;
-  const feed=w=>{if(next>=jobs.length){if(!busy)res(results);return}
-   const chunk=jobs.slice(next,next+CH);next+=chunk.length;busy++;
-   w.once('message',r=>{busy--;results.push(...r);played+=r.length;feed(w)});w.postMessage(chunk)};
-  for(const w of workers)feed(w);
- });
-}
+// ---------- partidas em paralelo ----------
+const pool=makePool(),N=pool.size;
 // avalia vários cérebros contra a IA original nas mesmas sementes, dos dois lados
 async function evaluate(brains,seeds){
- const jobs=[];brains.forEach((b,i)=>{for(const s of seeds)for(const side of[0,1])jobs.push({id:i,brain:round(b),seed:s,side,max:o.max})});
- const r=await runAll(jobs);
- return brains.map((_,i)=>{const m=r.filter(x=>x.id===i);
+ const jobs=[];brains.forEach((b,i)=>{const br=round(b);for(const s of seeds){jobs.push({id:i*2,blue:br,red:null,seed:s,max:o.max});jobs.push({id:i*2+1,blue:null,red:br,seed:s,max:o.max})}});
+ const r=await pool.run(jobs);
+ return brains.map((_,i)=>{const m=r.filter(x=>(x.id>>1)===i).map(x=>{const me=x.id&1,op=1-me;return{score:x.winner===me?1:x.winner===op?0:.5,diff:x.gems[me]-x.gems[op]}});
   const win=m.reduce((s,x)=>s+x.score,0)/m.length,diff=m.reduce((s,x)=>s+x.diff,0)/m.length;
   return{win,diff,fit:win+.02*Math.max(-10,Math.min(10,diff))/10,n:m.length}});
 }
@@ -102,7 +75,7 @@ const pct=v=>(v*100).toFixed(1).padStart(5)+'%';
  // linha de base: a IA original contra ela mesma
  const base=(await evaluate([DEFAULT],newSeeds(o.teste)))[0];
  console.log(`Geração  0 (IA original contra ela mesma): ${pct(base.win)} ${bar(base.win)}`);
- hist.push({geracao:0,teste:base.win,treinoMelhor:base.win,treinoMedia:base.win,partidas:played});
+ hist.push({geracao:0,teste:base.win,treinoMelhor:base.win,treinoMedia:base.win,partidas:pool.played});
  for(let g=1;g<=o.geracoes;g++){
   const sigma=.16*(1-.6*(g-1)/Math.max(1,o.geracoes-1));
   const sc=await evaluate(pop,newSeeds(o.sementes));
@@ -112,8 +85,8 @@ const pct=v=>(v*100).toFixed(1).padStart(5)+'%';
   const media=order.reduce((s,x)=>s+x.win,0)/order.length;
   // guarda o campeão pela nota em partidas nunca vistas (menos sorte de amostra)
   if(!best||test.win>=best.test){best={b:elite[0].b,test:test.win,geracao:g}}
-  hist.push({geracao:g,teste:test.win,treinoMelhor:elite[0].win,treinoMedia:media,partidas:played});
-  console.log(`Geração ${String(g).padStart(2)}  teste ${pct(test.win)} ${bar(test.win)}  treino: melhor ${pct(elite[0].win)} · média ${pct(media)}  (${played} partidas, ${((Date.now()-t0)/1000).toFixed(0)}s)`);
+  hist.push({geracao:g,teste:test.win,treinoMelhor:elite[0].win,treinoMedia:media,partidas:pool.played});
+  console.log(`Geração ${String(g).padStart(2)}  teste ${pct(test.win)} ${bar(test.win)}  treino: melhor ${pct(elite[0].win)} · média ${pct(media)}  (${pool.played} partidas, ${((Date.now()-t0)/1000).toFixed(0)}s)`);
   // próxima geração: elite + filhos (cruzamento + mutação); o campeão atual sempre volta
   const next=elite.map(e=>e.b);if(!next.includes(best.b))next.push(best.b);
   while(next.length<o.populacao){const a=elite[Math.floor(rand()*elite.length)].b,b=elite[Math.floor(rand()*elite.length)].b;
@@ -124,12 +97,12 @@ const pct=v=>(v*100).toFixed(1).padStart(5)+'%';
  const fin=(await evaluate([best.b],newSeeds(o.final)))[0];
  console.log(`\nCampeão (geração ${best.geracao}): vence ${pct(fin.win)} de ${fin.n} partidas novas contra a IA original · saldo médio de gemas ${fin.diff.toFixed(1)}`);
  const out={geracao:best.geracao,vitoriasContraOriginal:Math.round(fin.win*1000)/1000,partidasNaMedida:fin.n,
-  partidasNoTreino:played,criadoEm:new Date().toISOString(),config:o,params:round(best.b)};
+  partidasNoTreino:pool.played,criadoEm:new Date().toISOString(),config:o,params:round(best.b)};
  fs.writeFileSync(path.join(ROOT,'best-bot.json'),JSON.stringify(out,null,2)+'\n');
  fs.writeFileSync(path.join(ROOT,'js','best-bot.js'),'// Gerado por tools/evolucao.js a partir de best-bot.json. Não edite à mão.\nvar BEST_BOT='+JSON.stringify(out)+';\n');
  fs.mkdirSync(path.join(ROOT,'treino'),{recursive:true});
  fs.writeFileSync(path.join(ROOT,'treino','historico.json'),JSON.stringify({config:o,final:out.vitoriasContraOriginal,geracoes:hist},null,2)+'\n');
  require('./grafico.js')(path.join(ROOT,'treino','historico.json'),path.join(ROOT,'treino','grafico.svg'));
- console.log(`Salvo em best-bot.json, js/best-bot.js, treino/historico.json e treino/grafico.svg · ${played} partidas em ${((Date.now()-t0)/60000).toFixed(1)} min`);
- for(const w of workers)w.terminate();
+ console.log(`Salvo em best-bot.json, js/best-bot.js, treino/historico.json e treino/grafico.svg · ${pool.played} partidas em ${((Date.now()-t0)/60000).toFixed(1)} min`);
+ pool.close();
 })();

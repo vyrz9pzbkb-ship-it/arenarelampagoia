@@ -18,6 +18,7 @@ Abra `index.html` no navegador (funciona direto do disco ou pelo GitHub Pages).
 | `js/game.js` | Estado, dano, ataques, supers, `step()` e `arena.sim` — sem DOM |
 | `js/bot.js` | IA dos bots, caminhos e os parâmetros ajustáveis (`BOT_GENES`) |
 | `js/best-bot.js` | Melhor bot treinado (gerado de `best-bot.json`), usado pelos inimigos |
+| `tools/selfplay.js` | Treino contínuo por self-play (roda no GitHub Action a cada 6 horas) |
 | `js/render.js` | Desenho no canvas: mapa com textura, personagens animados, partículas e HUD |
 | `js/input.js` | Teclado, mouse, toque, loop e menu |
 
@@ -53,5 +54,26 @@ cada geração é medido em partidas novas, que ele nunca jogou. O campeão vai 
 O histórico fica em `treino/historico.json`:
 
 ![Taxa de vitória por geração](treino/grafico.svg)
+
+## Treino contínuo (self-play)
+
+Depois do treino evolutivo, a IA continua treinando contra ela mesma:
+
+```bash
+npm run selfplay -- --minutos 20
+```
+
+Cada geração cria desafiantes mutando o campeão atual (`best-bot.json`). O melhor deles joga
+200 partidas novas contra o campeão, dos dois lados do mapa, e só vira o novo campeão se
+vencer **mais de 55%**. Para não cair em "pedra-papel-tesoura" (um desafiante que só sabe
+explorar o campeão), quem passa também é medido contra a IA original e não pode ficar mais
+de 4 pontos abaixo do campeão nessa medida.
+
+Cada geração vira uma linha em `treino/selfplay-log.jsonl` (taxa de vitória, partidas, se
+virou campeão). O GitHub Action `.github/workflows/treino.yml` roda isso a cada 6 horas
+(30 minutos de treino) e faz commit do novo campeão e do log na `main`. Também dá para rodar
+na hora em Actions → "Treino da IA (self-play)" → Run workflow.
+
+![Self-play por geração](treino/selfplay.svg)
 
 No navegador, o console também tem `arena.start(null)` e `arena.sim(segundos)`.

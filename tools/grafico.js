@@ -31,3 +31,35 @@ function grafico(entrada,saida){
 }
 module.exports=grafico;
 if(require.main===module){const R=path.join(__dirname,'..','treino');grafico(path.join(R,'historico.json'),path.join(R,'grafico.svg'));console.log('treino/grafico.svg atualizado')}
+
+// treino/selfplay.svg: taxa de vitória de cada desafiante contra o campeão, com o limiar de troca.
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+grafico.selfplay=function(entrada,saida,limiar=.55){
+ if(!fs.existsSync(entrada))return;
+ const all=fs.readFileSync(entrada,'utf8').trim().split('\n').filter(Boolean).map(l=>JSON.parse(l));
+ if(!all.length)return;
+ const g=all.slice(-300),trocas=all.filter(e=>e.aceito).length,last=all[all.length-1];
+ const versao=[...all].reverse().find(e=>e.aceito);
+ const Wd=760,Ht=360,m={l:56,r:150,t:58,b:48},pw=Wd-m.l-m.r,ph=Ht-m.t-m.b;
+ const g0=g[0].geracao,g1=Math.max(g0+1,g[g.length-1].geracao);
+ const lo=.3,hi=1,X=v=>m.l+(v-g0)/(g1-g0)*pw,Y=v=>m.t+(1-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo))*ph;
+ const ink='#191919',ink2='#666666',grid='#e7e7e7',axis='#c2c2c2',c1='#257de0',c2='#f47230',gray='#9c9c9c';
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Wd} ${Ht}" width="${Wd}" height="${Ht}" font-family="system-ui,-apple-system,Segoe UI,sans-serif">`;
+ s+=`<rect width="${Wd}" height="${Ht}" fill="#ffffff"/>`;
+ s+=`<text x="${m.l}" y="24" font-size="16" font-weight="700" fill="${ink}">Self-play: desafiante contra o campeão atual</text>`;
+ s+=`<text x="${m.l}" y="43" font-size="12" fill="${ink2}">${all.length} gerações · ${trocas} trocas de campeão · campeão atual: versão ${versao?versao.novaVersao:last.campeao}${versao&&versao.contraOriginal!=null?` (vence ${(versao.contraOriginal*100).toFixed(0)}% contra a IA original)`:''}</text>`;
+ for(let v=lo;v<=hi+1e-9;v+=.1){s+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v-lo)<1e-9?axis:grid}"/>`;
+  s+=`<text x="${m.l-8}" y="${Y(v)+4}" font-size="11" fill="${ink2}" text-anchor="end">${Math.round(v*100)}%</text>`}
+ s+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(limiar)}" y2="${Y(limiar)}" stroke="${ink}" stroke-dasharray="5 4"/>`;
+ s+=`<text x="${m.l+pw+8}" y="${Y(limiar)+4}" font-size="11" fill="${ink}">${Math.round(limiar*100)}% = vira campeão</text>`;
+ const step=Math.max(1,Math.ceil((g1-g0)/8));
+ for(let v=g0;v<=g1;v+=step)s+=`<text x="${X(v)}" y="${m.t+ph+18}" font-size="11" fill="${ink2}" text-anchor="middle">${v}</text>`;
+ s+=`<text x="${m.l+pw/2}" y="${Ht-10}" font-size="12" fill="${ink2}" text-anchor="middle">Geração</text>`;
+ for(const e of g){const x=X(e.geracao).toFixed(1),y=Y(e.desafiante).toFixed(1),tip=`<title>Geração ${e.geracao}: ${(e.desafiante*100).toFixed(1)}% contra v${e.campeao}${e.aceito?` → v${e.novaVersao}`:''}</title>`;
+  s+=e.aceito?`<circle cx="${x}" cy="${y}" r="5" fill="${c1}" stroke="#fff" stroke-width="2">${tip}</circle>`:e.motivo?`<circle cx="${x}" cy="${y}" r="4" fill="none" stroke="${c2}" stroke-width="2"><title>Geração ${e.geracao}: ${(e.desafiante*100).toFixed(1)}% contra v${e.campeao}, mas ${esc(e.motivo)}</title></circle>`:`<circle cx="${x}" cy="${y}" r="3.5" fill="none" stroke="${gray}" stroke-width="1.5">${tip}</circle>`}
+ const ly=m.t+8;
+ s+=`<circle cx="${m.l+pw+14}" cy="${ly}" r="5" fill="${c1}"/><text x="${m.l+pw+24}" y="${ly+4}" font-size="12" fill="${ink}">Virou campeão</text>`;
+ s+=`<circle cx="${m.l+pw+14}" cy="${ly+22}" r="3.5" fill="none" stroke="${gray}" stroke-width="1.5"/><text x="${m.l+pw+24}" y="${ly+26}" font-size="12" fill="${ink}">Não passou</text>`;
+ s+=`<circle cx="${m.l+pw+14}" cy="${ly+44}" r="4" fill="none" stroke="${c2}" stroke-width="2"/><text x="${m.l+pw+24}" y="${ly+48}" font-size="12" fill="${ink}">Passou, mas piorou</text><text x="${m.l+pw+24}" y="${ly+62}" font-size="11" fill="${ink2}">contra a IA original</text>`;
+ s+='</svg>\n';fs.writeFileSync(saida,s);
+};

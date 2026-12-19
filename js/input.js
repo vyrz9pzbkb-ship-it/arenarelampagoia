@@ -78,7 +78,7 @@ function drawCards(){
  requestAnimationFrame(drawCards);
 }
 requestAnimationFrame(drawCards);
-if(TRAINED)document.getElementById('ia').textContent=`Os inimigos usam a IA treinada: geração ${BEST_BOT.geracao}, que vence ${Math.round(BEST_BOT.vitoriasContraOriginal*100)}% das partidas contra a IA original.`;
+if(TRAINED)document.getElementById('ia').textContent=`Os inimigos usam a IA treinada, versão ${BEST_BOT.versao||1}${BEST_BOT.origem==='self-play'?' (treinando sozinha por self-play)':''}: vence ${Math.round(BEST_BOT.vitoriasContraOriginal*100)}% das partidas contra a IA original.`;
 document.getElementById('watch').onclick=()=>play(null);
 document.getElementById('again').onclick=()=>play(G.pick);
 const toMenu=()=>{G=null;document.getElementById('menu').hidden=false;document.getElementById('hud').hidden=true;document.getElementById('end').hidden=true;cx.clearRect(0,0,cv.width,cv.height)};
