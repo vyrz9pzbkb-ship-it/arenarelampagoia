@@ -4,6 +4,7 @@
   "private": true,
   "description": "Arena 3v3 pega-gemas em canvas, com modo de treino headless IA contra IA.",
   "scripts": {
-    "treino": "node tools/treino.js"
+    "treino": "node tools/treino.js",
+    "evoluir": "node tools/evolucao.js"
   }
 }

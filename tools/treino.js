@@ -13,15 +13,16 @@
 //               se ninguém vencer até lá, a partida conta como empate
 //   --seed      semente do sorteio, pra repetir exatamente os mesmos resultados
 //   --saida     arquivo de saída (padrão results.json na pasta atual)
+//   --treinado  1 = o vermelho usa o melhor bot treinado (best-bot.json)
 
 const fs=require('fs'),path=require('path'),vm=require('vm');
 
 function args(){
- const o={partidas:20,max:300,seed:null,saida:'results.json'};
+ const o={partidas:20,max:300,seed:null,saida:'results.json',treinado:0};
  const a=process.argv.slice(2);
  for(let i=0;i<a.length;i++){
   const k=a[i].replace(/^--/,''),v=a[i+1];
-  if(k==='help'||k==='h'){console.log(fs.readFileSync(__filename,'utf8').split('\n').slice(1,16).map(l=>l.replace(/^\/\/ ?/,'')).join('\n'));process.exit(0)}
+  if(k==='help'||k==='h'){console.log(fs.readFileSync(__filename,'utf8').split('\n').slice(1,17).map(l=>l.replace(/^\/\/ ?/,'')).join('\n'));process.exit(0)}
   if(!(k in o)){console.error(`Opção desconhecida: ${a[i]}`);process.exit(1)}
   o[k]=k==='saida'?v:Number(v);i++;
   if(k!=='saida'&&!Number.isFinite(o[k])){console.error(`Valor inválido pra --${k}: ${v}`);process.exit(1)}
@@ -29,27 +30,18 @@ function args(){
  return o;
 }
 
-// gerador simples com semente (mulberry32)
-function seeded(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
-
-function loadGame(seed){
- const ctx=vm.createContext({console});
- if(seed!=null)vm.runInContext('Math',ctx).random=seeded(seed);
- const dir=path.join(__dirname,'..','js');
- for(const f of['map.js','brawlers.js','game.js','bot.js'])
-  vm.runInContext(fs.readFileSync(path.join(dir,f),'utf8'),ctx,{filename:f});
- return ctx;
-}
+const {loadGame}=require('./sim.js');
 
 function main(){
  const o=args();
  const ctx=loadGame(o.seed);
+ const brain=o.treinado?JSON.parse(fs.readFileSync(path.join(__dirname,'..','best-bot.json'),'utf8')).params:null;
  const {arena}=ctx,KINDS=vm.runInContext("KINDS",ctx);
  const team=t=>t===0?'azul':t===1?'vermelho':null;
  const partidas=[];
  const t0=Date.now();
  for(let n=1;n<=o.partidas;n++){
-  arena.start(null); // null = ninguém é jogador, os 6 são bots
+  arena.start(null,[null,brain]); // null = ninguém é jogador, os 6 são bots
   while(!arena.G.over&&arena.G.t<o.max)arena.sim(1);
   const G=arena.G;
   const fim=G.over?G.final:{gems:G.gc||[0,0],t:G.t};

@@ -19,13 +19,18 @@ function newUnit(team,kind,isBot,slot){
 }
 function place(u){const s=SPAWN[u.team];u.x=s.x+(u.slot-1)*2;u.y=s.y;u.hp=u.maxhp;u.dead=false;u.ammo=KINDS[u.kind].ammo;u.charge=null;u.zilla=null;u.frogs=[{s:'home'},{s:'home'}];u.ay=u.team?1:-1;u.ax=0}
 
-function start(pick){
+// Cérebro dos bots de cada time (parâmetros de bot.js). null = BOT_DEFAULT.
+// O jogo põe o melhor bot treinado (best-bot.json) no time inimigo; o treino troca os dois.
+let BRAINS=[null,null];
+function start(pick,brains){
+ if(brains)BRAINS=brains;
  G={t:0,nid:1,units:[],proj:[],fx:[],boom:[],gems:[],mineT:5,cd:null,over:false,pick,feed:[],cam:{x:10.5,y:15.5}};
  const kinds=Object.keys(KINDS);
  for(let team=0;team<2;team++)for(let s=0;s<3;s++){
   const mine=team===0&&s===1&&pick;
   const kind=mine?pick:kinds[(s+team)%3];
   const u=newUnit(team,kind,!mine,s);
+  u.brain=BRAINS[team]?Object.assign({},BOT_DEFAULT,BRAINS[team]):null;
   if(mine)G.me=u;
  }
  if(typeof uiStart==='function')uiStart(pick);
@@ -47,6 +52,7 @@ function kill(t,src){
  const owner=src.owner||src;
  if(owner&&owner.kind&&KINDS[owner.kind]){owner.kills++;log(`${KINDS[owner.kind].name} ${owner.team?'🔴':'🔵'} derrubou ${KINDS[t.kind].name} ${t.team?'🔴':'🔵'}`)}
  for(let i=0;i<t.gems;i++){const a=rnd(0,7),s=rnd(1,3);G.gems.push({x:t.x,y:t.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,age:0})}
+ G.fx.push({k:'die',x:t.x,y:t.y,t:0,d:.6,c:TEAMC[t.team]});
  t.gems=0;t.resp=5;t.charge=null;t.zilla=null;
 }
 function area(x,y,r,dmg,src,charge){let hit=0;for(const t of G.units)if(canHit(t,src.team)&&Math.hypot(t.x-x,t.y-y)<r+t.r){hurt(t,dmg,src,false);hit++}
@@ -103,7 +109,10 @@ function zillaJump(u,tx,ty){
 function moveUnit(u,mx,my,dt){
  const k=KINDS[u.kind];let s=(k?k.spd:2.6)*(u.zilla?1.1:1);
  const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}
+ const x0=u.x,y0=u.y;
  collideMove(u,mx*s*dt,my*s*dt);
+ // velocidade real (usada pela mira com antecipação dos bots e pela animação de andar)
+ if(dt>0){u.vx=(u.x-x0)/dt;u.vy=(u.y-y0)/dt}
 }
 function collideMove(u,dx,dy){
  u.x=clamp(u.x+dx,u.r,W-u.r);push(u);u.y=clamp(u.y+dy,u.r,H-u.r);push(u);
@@ -136,7 +145,7 @@ function step(dt){
   // cura
   if(!u.charge&&G.t-u.lastAct>3&&G.t-u.lastHurt>3){u.regenT+=dt;if(u.regenT>=1){u.regenT=0;u.hp=Math.min(u.maxhp,u.hp+u.maxhp*.13)}}else u.regenT=0;
   // pegar gema
-  for(let i=G.gems.length-1;i>=0;i--){const g=G.gems[i];if(g.age>.4&&dist(g,u)<.7){G.gems.splice(i,1);u.gems++}}
+  for(let i=G.gems.length-1;i>=0;i--){const g=G.gems[i];if(g.age>.4&&dist(g,u)<.7){G.gems.splice(i,1);u.gems++;G.fx.push({k:'gem',x:g.x,y:g.y,t:0,d:.5})}}
   // bichinhos do trio
   if(u.kind==='trio')stepFrogs(u,dt);
   if(u.zilla)stepZilla(u,dt);

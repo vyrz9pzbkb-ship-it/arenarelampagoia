@@ -1,0 +1,35 @@
+{
+  "geracao": 30,
+  "vitoriasContraOriginal": 0.992,
+  "partidasNaMedida": 300,
+  "partidasNoTreino": 13680,
+  "criadoEm": "2026-12-19T21:59:29.143Z",
+  "config": {
+    "geracoes": 30,
+    "populacao": 24,
+    "elite": 6,
+    "sementes": 8,
+    "teste": 30,
+    "final": 150,
+    "seed": 1,
+    "max": 240
+  },
+  "params": {
+    "aggro": 6.878,
+    "gemRange": 4,
+    "gemGreed": 1.053,
+    "retreatHp": 0.588,
+    "retreatGems": 4.238,
+    "carrySafe": 7.66,
+    "leadHold": 4.201,
+    "aimLead": 0.497,
+    "dodge": 0,
+    "strafe": 0,
+    "fireDelay": 0.53,
+    "superBias": 0.923,
+    "distBolha": 1.71,
+    "distMala": 6.931,
+    "distTrio": 6,
+    "mineSide": 2.675
+  }
+}

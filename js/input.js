@@ -47,7 +47,7 @@ function uiStart(pick){
 }
 function uiEnd(team){
  const mine=G.me?G.me.team:null;
- document.getElementById('endt').textContent=mine===null?(team===0?'Azul venceu!':'Vermelho venceu!'):(team===mine?'Vitória!':'Derrota');
+ document.getElementById('endt').textContent=mine===null?(team===0?'Azul (IA original) venceu!':'Vermelho (IA treinada) venceu!'):(team===mine?'Vitória!':'Derrota');
  document.getElementById('end').hidden=false;
 }
 
@@ -62,10 +62,24 @@ function loop(now){
 requestAnimationFrame(loop);
 
 // ---------- MENU ----------
+// Os inimigos usam o melhor bot treinado (js/best-bot.js, gerado de best-bot.json por tools/evolucao.js).
+// No modo "Assistir", o azul usa a IA original e o vermelho a treinada.
+const TRAINED=typeof BEST_BOT!=='undefined'&&BEST_BOT&&BEST_BOT.params?BEST_BOT.params:null;
+const play=pick=>start(pick,[null,TRAINED]);
 const picks=document.getElementById('picks');
 picks.innerHTML=Object.entries(KINDS).map(([id,k])=>`<button class="card" data-k="${id}"><canvas width="400" height="200"></canvas><span class="tag">${k.tag}</span><b>${k.name}</b><small>Vida ${k.hp.toLocaleString('pt-BR')}. ${k.desc}</small></button>`).join('');
-picks.querySelectorAll('.card').forEach(b=>{const c=b.querySelector('canvas').getContext('2d');c.fillStyle='#e8c98a';c.fillRect(0,0,400,200);drawBody(c,b.dataset.k,200,105,140,'#2f7bff',0,1,false);b.onclick=()=>start(b.dataset.k)});
-document.getElementById('watch').onclick=()=>start(null);
-document.getElementById('again').onclick=()=>start(G.pick);
+const cards=[...picks.querySelectorAll('.card')].map(b=>{b.onclick=()=>play(b.dataset.k);return{k:b.dataset.k,c:b.querySelector('canvas').getContext('2d'),hover:false,b}});
+cards.forEach(cd=>{cd.b.onpointerenter=()=>cd.hover=true;cd.b.onpointerleave=()=>cd.hover=false});
+function drawCards(){
+ if(!document.getElementById('menu').hidden){const t=performance.now()/1000;
+  for(const cd of cards){const c=cd.c;c.fillStyle='#ecd092';c.fillRect(0,0,400,200);
+   c.fillStyle='rgba(190,140,70,.15)';c.beginPath();c.ellipse(200,170,170,30,0,0,P2);c.fill();
+   drawBody(c,cd.k,200,100,150,'#2f7bff',Math.sin(t*.8)*.6,.4,false,{t,move:cd.hover?1:0,id:cd.k.length})}}
+ requestAnimationFrame(drawCards);
+}
+requestAnimationFrame(drawCards);
+if(TRAINED)document.getElementById('ia').textContent=`Os inimigos usam a IA treinada: geração ${BEST_BOT.geracao}, que vence ${Math.round(BEST_BOT.vitoriasContraOriginal*100)}% das partidas contra a IA original.`;
+document.getElementById('watch').onclick=()=>play(null);
+document.getElementById('again').onclick=()=>play(G.pick);
 const toMenu=()=>{G=null;document.getElementById('menu').hidden=false;document.getElementById('hud').hidden=true;document.getElementById('end').hidden=true;cx.clearRect(0,0,cv.width,cv.height)};
 document.getElementById('tomenu').onclick=toMenu;document.getElementById('quit').onclick=toMenu;

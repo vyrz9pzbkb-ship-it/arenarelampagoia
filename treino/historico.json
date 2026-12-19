@@ -1,0 +1,232 @@
+{
+  "config": {
+    "geracoes": 30,
+    "populacao": 24,
+    "elite": 6,
+    "sementes": 8,
+    "teste": 30,
+    "final": 150,
+    "seed": 1,
+    "max": 240
+  },
+  "final": 0.992,
+  "geracoes": [
+    {
+      "geracao": 0,
+      "teste": 0.5,
+      "treinoMelhor": 0.5,
+      "treinoMedia": 0.5,
+      "partidas": 60
+    },
+    {
+      "geracao": 1,
+      "teste": 0.5666666666666667,
+      "treinoMelhor": 0.875,
+      "treinoMedia": 0.484375,
+      "partidas": 504
+    },
+    {
+      "geracao": 2,
+      "teste": 0.7333333333333333,
+      "treinoMelhor": 0.9375,
+      "treinoMedia": 0.5611979166666666,
+      "partidas": 948
+    },
+    {
+      "geracao": 3,
+      "teste": 0.8,
+      "treinoMelhor": 0.9375,
+      "treinoMedia": 0.6940104166666666,
+      "partidas": 1392
+    },
+    {
+      "geracao": 4,
+      "teste": 0.85,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.7434895833333334,
+      "partidas": 1836
+    },
+    {
+      "geracao": 5,
+      "teste": 0.9333333333333333,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.7994791666666666,
+      "partidas": 2280
+    },
+    {
+      "geracao": 6,
+      "teste": 0.9,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.8294270833333334,
+      "partidas": 2724
+    },
+    {
+      "geracao": 7,
+      "teste": 0.9166666666666666,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.91015625,
+      "partidas": 3168
+    },
+    {
+      "geracao": 8,
+      "teste": 0.9833333333333333,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.8671875,
+      "partidas": 3612
+    },
+    {
+      "geracao": 9,
+      "teste": 0.9,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9388020833333334,
+      "partidas": 4056
+    },
+    {
+      "geracao": 10,
+      "teste": 0.9166666666666666,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.87890625,
+      "partidas": 4500
+    },
+    {
+      "geracao": 11,
+      "teste": 0.9833333333333333,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9479166666666666,
+      "partidas": 4944
+    },
+    {
+      "geracao": 12,
+      "teste": 0.9333333333333333,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9361979166666666,
+      "partidas": 5388
+    },
+    {
+      "geracao": 13,
+      "teste": 0.9833333333333333,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9375,
+      "partidas": 5832
+    },
+    {
+      "geracao": 14,
+      "teste": 0.95,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9440104166666666,
+      "partidas": 6276
+    },
+    {
+      "geracao": 15,
+      "teste": 0.95,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9466145833333334,
+      "partidas": 6720
+    },
+    {
+      "geracao": 16,
+      "teste": 0.9833333333333333,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9557291666666666,
+      "partidas": 7164
+    },
+    {
+      "geracao": 17,
+      "teste": 0.9916666666666667,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9375,
+      "partidas": 7608
+    },
+    {
+      "geracao": 18,
+      "teste": 0.9666666666666667,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9466145833333334,
+      "partidas": 8052
+    },
+    {
+      "geracao": 19,
+      "teste": 0.95,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9635416666666666,
+      "partidas": 8496
+    },
+    {
+      "geracao": 20,
+      "teste": 0.9833333333333333,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9596354166666666,
+      "partidas": 8940
+    },
+    {
+      "geracao": 21,
+      "teste": 1,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9505208333333334,
+      "partidas": 9384
+    },
+    {
+      "geracao": 22,
+      "teste": 0.9916666666666667,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9479166666666666,
+      "partidas": 9828
+    },
+    {
+      "geracao": 23,
+      "teste": 1,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.95703125,
+      "partidas": 10272
+    },
+    {
+      "geracao": 24,
+      "teste": 0.9583333333333334,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9466145833333334,
+      "partidas": 10716
+    },
+    {
+      "geracao": 25,
+      "teste": 0.9666666666666667,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9505208333333334,
+      "partidas": 11160
+    },
+    {
+      "geracao": 26,
+      "teste": 1,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9388020833333334,
+      "partidas": 11604
+    },
+    {
+      "geracao": 27,
+      "teste": 0.9833333333333333,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.984375,
+      "partidas": 12048
+    },
+    {
+      "geracao": 28,
+      "teste": 1,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9583333333333334,
+      "partidas": 12492
+    },
+    {
+      "geracao": 29,
+      "teste": 0.9833333333333333,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9674479166666666,
+      "partidas": 12936
+    },
+    {
+      "geracao": 30,
+      "teste": 1,
+      "treinoMelhor": 1,
+      "treinoMedia": 0.9661458333333334,
+      "partidas": 13380
+    }
+  ]
+}
