@@ -1,27 +1,27 @@
 {
-  "versao": 46,
+  "versao": 47,
   "origem": "self-play",
-  "geracao": 490,
-  "vitoriasContraAnterior": 0.558,
-  "vitoriasContraOriginal": 0.953,
+  "geracao": 499,
+  "vitoriasContraAnterior": 0.553,
+  "vitoriasContraOriginal": 0.95,
   "partidasNaMedida": 150,
-  "criadoEm": "2026-12-24T06:51:06.777Z",
+  "criadoEm": "2026-12-24T19:03:59.480Z",
   "params": {
-    "aggro": 6.888,
-    "gemRange": 10.853,
+    "aggro": 4,
+    "gemRange": 15.327,
     "gemGreed": 1.282,
     "retreatHp": 0.472,
     "retreatGems": 6.122,
-    "carrySafe": 10.36,
-    "leadHold": 0.688,
+    "carrySafe": 10.106,
+    "leadHold": 1.346,
     "aimLead": 0.134,
-    "dodge": 1.417,
+    "dodge": 1.5,
     "strafe": 0,
     "fireDelay": 0.057,
     "superBias": 0.795,
     "distBolha": 4,
     "distMala": 7,
     "distTrio": 5.925,
-    "mineSide": 4.93
+    "mineSide": 4.627
   }
 }
