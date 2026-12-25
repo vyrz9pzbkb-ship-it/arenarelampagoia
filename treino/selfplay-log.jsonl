@@ -516,3 +516,42 @@
 {"geracao":516,"data":"2026-12-24T19:24:07.246Z","campeao":47,"desafiante":0.507,"saldoGemas":0,"partidas":200,"triagem":0.688,"aceito":false}
 {"geracao":517,"data":"2026-12-24T19:25:15.655Z","campeao":47,"desafiante":0.53,"saldoGemas":0.6,"partidas":200,"triagem":0.625,"aceito":false}
 {"geracao":518,"data":"2026-12-24T19:26:22.306Z","campeao":47,"desafiante":0.515,"saldoGemas":-0.1,"partidas":200,"triagem":0.625,"aceito":false}
+{"geracao":519,"data":"2026-12-25T06:25:14.008Z","campeao":47,"desafiante":0.475,"saldoGemas":-0.4,"partidas":200,"triagem":0.594,"aceito":false}
+{"geracao":520,"data":"2026-12-25T06:25:52.068Z","campeao":47,"desafiante":0.48,"saldoGemas":-0.5,"partidas":200,"triagem":0.625,"aceito":false}
+{"geracao":521,"data":"2026-12-25T06:26:30.343Z","campeao":47,"desafiante":0.483,"saldoGemas":-0.2,"partidas":200,"triagem":0.656,"aceito":false}
+{"geracao":522,"data":"2026-12-25T06:27:09.068Z","campeao":47,"desafiante":0.56,"saldoGemas":1.1,"partidas":200,"triagem":0.719,"aceito":false,"contraOriginal":0.853,"motivo":"piorou contra a IA original (85.3% < 95.0%)"}
+{"geracao":523,"data":"2026-12-25T06:28:00.834Z","campeao":47,"desafiante":0.68,"saldoGemas":2.2,"partidas":200,"triagem":0.781,"aceito":true,"contraOriginal":0.973,"novaVersao":48}
+{"geracao":524,"data":"2026-12-25T06:29:03.562Z","campeao":48,"desafiante":0.528,"saldoGemas":0,"partidas":200,"triagem":0.75,"aceito":false}
+{"geracao":525,"data":"2026-12-25T06:29:50.896Z","campeao":48,"desafiante":0.46,"saldoGemas":-0.4,"partidas":200,"triagem":0.563,"aceito":false}
+{"geracao":526,"data":"2026-12-25T06:30:39.353Z","campeao":48,"desafiante":0.668,"saldoGemas":2.2,"partidas":200,"triagem":0.875,"aceito":true,"contraOriginal":0.97,"novaVersao":49}
+{"geracao":527,"data":"2026-12-25T06:31:37.461Z","campeao":49,"desafiante":0.495,"saldoGemas":-0.2,"partidas":200,"triagem":0.75,"aceito":false}
+{"geracao":528,"data":"2026-12-25T06:32:19.722Z","campeao":49,"desafiante":0.468,"saldoGemas":0,"partidas":200,"triagem":0.688,"aceito":false}
+{"geracao":529,"data":"2026-12-25T06:33:05.134Z","campeao":49,"desafiante":0.57,"saldoGemas":1.3,"partidas":200,"triagem":0.625,"aceito":true,"contraOriginal":0.973,"novaVersao":50}
+{"geracao":530,"data":"2026-12-25T06:34:01.550Z","campeao":50,"desafiante":0.375,"saldoGemas":-1.5,"partidas":200,"triagem":0.75,"aceito":false}
+{"geracao":531,"data":"2026-12-25T06:34:44.407Z","campeao":50,"desafiante":0.595,"saldoGemas":1,"partidas":200,"triagem":0.688,"aceito":true,"contraOriginal":0.94,"novaVersao":51}
+{"geracao":532,"data":"2026-12-25T06:35:43.972Z","campeao":51,"desafiante":0.553,"saldoGemas":0.7,"partidas":200,"triagem":0.688,"aceito":true,"contraOriginal":0.98,"novaVersao":52}
+{"geracao":533,"data":"2026-12-25T06:36:39.390Z","campeao":52,"desafiante":0.483,"saldoGemas":0,"partidas":200,"triagem":0.563,"aceito":false}
+{"geracao":534,"data":"2026-12-25T06:37:25.814Z","campeao":52,"desafiante":0.513,"saldoGemas":-0.7,"partidas":200,"triagem":0.781,"aceito":false}
+{"geracao":535,"data":"2026-12-25T06:38:07.693Z","campeao":52,"desafiante":0.505,"saldoGemas":-0.2,"partidas":200,"triagem":0.563,"aceito":false}
+{"geracao":536,"data":"2026-12-25T06:38:49.202Z","campeao":52,"desafiante":0.528,"saldoGemas":0.2,"partidas":200,"triagem":0.656,"aceito":false}
+{"geracao":537,"data":"2026-12-25T06:39:34.782Z","campeao":52,"desafiante":0.52,"saldoGemas":0.3,"partidas":200,"triagem":0.813,"aceito":false}
+{"geracao":538,"data":"2026-12-25T06:40:17.988Z","campeao":52,"desafiante":0.595,"saldoGemas":1,"partidas":200,"triagem":0.688,"aceito":false,"contraOriginal":0.887,"motivo":"piorou contra a IA original (88.7% < 98.0%)"}
+{"geracao":539,"data":"2026-12-25T06:41:17.399Z","campeao":52,"desafiante":0.54,"saldoGemas":0.1,"partidas":200,"triagem":0.688,"aceito":false}
+{"geracao":540,"data":"2026-12-25T06:41:59.269Z","campeao":52,"desafiante":0.533,"saldoGemas":0.6,"partidas":200,"triagem":0.75,"aceito":false}
+{"geracao":541,"data":"2026-12-25T06:42:41.204Z","campeao":52,"desafiante":0.425,"saldoGemas":-1.5,"partidas":200,"triagem":0.75,"aceito":false}
+{"geracao":542,"data":"2026-12-25T06:43:21.337Z","campeao":52,"desafiante":0.453,"saldoGemas":-0.8,"partidas":200,"triagem":0.625,"aceito":false}
+{"geracao":543,"data":"2026-12-25T06:44:03.775Z","campeao":52,"desafiante":0.555,"saldoGemas":0.3,"partidas":200,"triagem":0.656,"aceito":false,"contraOriginal":0.933,"motivo":"piorou contra a IA original (93.3% < 98.0%)"}
+{"geracao":544,"data":"2026-12-25T06:44:58.214Z","campeao":52,"desafiante":0.52,"saldoGemas":-0.2,"partidas":200,"triagem":0.688,"aceito":false}
+{"geracao":545,"data":"2026-12-25T06:45:37.391Z","campeao":52,"desafiante":0.48,"saldoGemas":-0.3,"partidas":200,"triagem":0.688,"aceito":false}
+{"geracao":546,"data":"2026-12-25T06:46:20.931Z","campeao":52,"desafiante":0.518,"saldoGemas":-0.3,"partidas":200,"triagem":0.781,"aceito":false}
+{"geracao":547,"data":"2026-12-25T06:47:02.483Z","campeao":52,"desafiante":0.518,"saldoGemas":0.2,"partidas":200,"triagem":0.688,"aceito":false}
+{"geracao":548,"data":"2026-12-25T06:47:44.259Z","campeao":52,"desafiante":0.393,"saldoGemas":-1.2,"partidas":200,"triagem":0.656,"aceito":false}
+{"geracao":549,"data":"2026-12-25T06:48:24.514Z","campeao":52,"desafiante":0.573,"saldoGemas":1.4,"partidas":200,"triagem":0.625,"aceito":true,"contraOriginal":0.98,"novaVersao":53}
+{"geracao":550,"data":"2026-12-25T06:49:22.084Z","campeao":53,"desafiante":0.575,"saldoGemas":0.6,"partidas":200,"triagem":0.719,"aceito":false,"contraOriginal":0.893,"motivo":"piorou contra a IA original (89.3% < 98.0%)"}
+{"geracao":551,"data":"2026-12-25T06:50:20.180Z","campeao":53,"desafiante":0.48,"saldoGemas":-0.3,"partidas":200,"triagem":0.563,"aceito":false}
+{"geracao":552,"data":"2026-12-25T06:51:01.395Z","campeao":53,"desafiante":0.545,"saldoGemas":1,"partidas":200,"triagem":0.625,"aceito":false}
+{"geracao":553,"data":"2026-12-25T06:51:44.012Z","campeao":53,"desafiante":0.63,"saldoGemas":1.1,"partidas":200,"triagem":0.75,"aceito":true,"contraOriginal":0.94,"novaVersao":54}
+{"geracao":554,"data":"2026-12-25T06:52:48.460Z","campeao":54,"desafiante":0.343,"saldoGemas":-1.5,"partidas":200,"triagem":0.594,"aceito":false}
+{"geracao":555,"data":"2026-12-25T06:53:37.873Z","campeao":54,"desafiante":0.463,"saldoGemas":-0.7,"partidas":200,"triagem":0.75,"aceito":false}
+{"geracao":556,"data":"2026-12-25T06:54:25.905Z","campeao":54,"desafiante":0.51,"saldoGemas":0.6,"partidas":200,"triagem":0.719,"aceito":false}
+{"geracao":557,"data":"2026-12-25T06:55:11.292Z","campeao":54,"desafiante":0.502,"saldoGemas":0.1,"partidas":200,"triagem":0.656,"aceito":false}
